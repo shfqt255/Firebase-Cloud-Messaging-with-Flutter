@@ -58,6 +58,16 @@ class NotificationState extends State<NotificationScreen> {
         );
       }
     });
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      final title = message.notification?.title ?? '';
+      final body = message.notification?.body ?? '';
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => NotificationDetails(title: title, body: body),
+        ),
+      );
+    });
   }
 
   @override
